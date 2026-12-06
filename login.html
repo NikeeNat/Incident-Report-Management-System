@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — IRMS</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="CSS/base.css">
+  <link rel="stylesheet" href="CSS/header.css">
+  <link rel="stylesheet" href="CSS/footer.css">
+  <link rel="stylesheet" href="CSS/login.css">
+  <link rel="stylesheet" href="CSS/responsive.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <div class="auth-wrap">
+      <div class="card auth-card">
+        <div class="auth-head">
+          <div class="auth-icon">🔐</div>
+          <h1>Welcome Back</h1>
+          <p>Login to submit and manage incident reports.</p>
+        </div>
+
+        <div id="loginAlert" class="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" class="form-control" required>
+            <div class="form-error"></div>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" class="form-control" required>
+            <div class="form-error"></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </form>
+
+        <div class="auth-footer">
+          Don't have an account? <a href="register.html">Register</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="JS/mock-data.js"></script>
+  <script src="JS/utils.js"></script>
+  <script src="JS/auth.js"></script>
+  <script src="JS/api.js"></script>
+  <script src="JS/validation.js"></script>
+  <script src="JS/main.js"></script>
+  <script src="JS/layout.js"></script>
+  <script>
+    document.addEventListener('layout:ready', () => {
+      // If already logged in, skip to their default page
+      if (Auth.isLoggedIn()) {
+        const u = Auth.getUser();
+        const redirect = Utils.qs('redirect') ||
+          (u.role === 'admin' ? 'admin.html' : 'dashboard.html');
+        location.href = redirect;
+        return;
+      }
+
+      const form = document.getElementById('loginForm');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!Validate.required(form)) return;
+
+        const { email, password } = Object.fromEntries(new FormData(form).entries());
+        if (!Validate.email(form.querySelector('[name="email"]'))) return;
+
+        const user = Auth.login(email, password);
+        if (!user) {
+          App.showAlert('loginAlert', 'Invalid email or password.', 'error');
+          return;
+        }
+
+        // Role-based landing: admin → admin.html, others → dashboard.html
+        const redirect = Utils.qs('redirect') ||
+          (user.role === 'admin' ? 'admin.html' : 'dashboard.html');
+        location.href = redirect;
+      });
+    });
+  </script>
+</body>
+</html>

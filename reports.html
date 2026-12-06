@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports — IRMS</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="CSS/base.css">
+  <link rel="stylesheet" href="CSS/header.css">
+  <link rel="stylesheet" href="CSS/footer.css">
+  <link rel="stylesheet" href="CSS/reports.css">
+  <link rel="stylesheet" href="CSS/responsive.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="page-container">
+    <h1 class="page-title">Summary Reports</h1>
+    <p class="page-sub">Breakdown of incidents by status, category and priority.</p>
+
+    <div class="report-grid">
+      <div class="card">
+        <h3 class="section-title">By Status</h3>
+        <div id="statusBars"></div>
+      </div>
+      <div class="card">
+        <h3 class="section-title">By Priority</h3>
+        <div id="priorityBars"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">By Category</h3>
+      <div id="categoryBars"></div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="JS/mock-data.js"></script>
+  <script src="JS/utils.js"></script>
+  <script src="JS/auth.js"></script>
+  <script src="JS/api.js"></script>
+  <script src="JS/main.js"></script>
+  <script src="JS/layout.js"></script>
+  <script src="JS/reports.js"></script>
+</body>
+</html>

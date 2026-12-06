@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRMS — Home</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="CSS/base.css">
+  <link rel="stylesheet" href="CSS/header.css">
+  <link rel="stylesheet" href="CSS/footer.css">
+  <link rel="stylesheet" href="CSS/home.css">
+  <link rel="stylesheet" href="CSS/responsive.css">
+</head>
+
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1>Report. Review. Resolve.</h1>
+          <p>A centralized platform for submitting incident reports and tracking them from submission through closure.
+          </p>
+          <div class="hero-actions">
+            <a href="report-incident.html" class="btn btn-primary">Submit a Report</a>
+            <a href="login.html" class="btn btn-ghost" style="border-color:#fff;color:#fff;">Login</a>
+          </div>
+        </div>
+
+        <div class="hero-slider" id="heroSlider">
+          <div class="slide active" style="background-image:url('assets/slide1.png');"></div>
+          <div class="slide" style="background-image:url('assets/slide2.png');"></div>
+          <div class="slider-dots" id="sliderDots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-cards">
+      <div class="info-card">
+        <div class="info-card-icon">📋</div>
+        <h3>About IRMS</h3>
+        <p>Learn how our platform helps organizations manage incidents efficiently and transparently.</p>
+        <a href="about.html" class="btn btn-secondary">Get Started</a>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🛡️</div>
+        <h3>Reporting Guidelines</h3>
+        <p>Understand what counts as an incident and how to submit a clear, useful report.</p>
+        <a href="guidelines.html" class="btn btn-secondary">Learn More</a>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">📊</div>
+        <h3>Track & Analyze</h3>
+        <p>Monitor statuses, priorities, and trends with dashboards and summary reports.</p>
+        <a href="track-analyze.html" class="btn btn-secondary">Explore</a>
+      </div>
+    </section>
+
+    <section class="steps-section">
+      <div class="steps-inner">
+        <h2>How It Works</h2>
+        <p>Four simple steps from report to resolution.</p>
+        <div class="steps-grid">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h4>Submit</h4>
+            <p>Fill in the incident details and submit.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h4>Review</h4>
+            <p>An officer reviews and confirms the report.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h4>Assign</h4>
+            <p>Responsibility is assigned for action.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <h4>Resolve</h4>
+            <p>Progress is tracked until closure.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="JS/mock-data.js"></script>
+  <script src="JS/utils.js"></script>
+  <script src="JS/auth.js"></script>
+  <script src="JS/api.js"></script>
+  <script src="JS/main.js"></script>
+  <script src="JS/layout.js"></script>
+  <script src="JS/home.js"></script>
+</body>
+
+</html>

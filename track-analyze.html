@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track &amp; Analyze — IRMS</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="CSS/base.css">
+  <link rel="stylesheet" href="CSS/header.css">
+  <link rel="stylesheet" href="CSS/footer.css">
+  <link rel="stylesheet" href="CSS/info-pages.css">
+  <link rel="stylesheet" href="CSS/responsive.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="info-hero">
+      <div class="info-hero-inner">
+        <span class="hub-badge">Track &amp; Analyze</span>
+        <h1>Track &amp; Analyze</h1>
+        <p>Monitor statuses, priorities, and trends with dashboards and summary reports.</p>
+      </div>
+    </section>
+
+    <div class="page-container">
+      <section class="info-section" aria-labelledby="overviewHeading">
+        <h2 class="section-title" id="overviewHeading">Live Status Overview</h2>
+        <p class="lead">The dashboard summarizes the current state of every incident in one glance. The figures below are computed from your report data the moment the page loads.</p>
+        <div class="ta-stats">
+          <div class="ta-stat"><div class="stat-value" id="taTotal">–</div><div class="stat-label">Total Incidents</div></div>
+          <div class="ta-stat"><div class="stat-value" id="taOpen">–</div><div class="stat-label">Open / Active</div></div>
+          <div class="ta-stat"><div class="stat-value" id="taResolved">–</div><div class="stat-label">Resolved / Closed</div></div>
+          <div class="ta-stat"><div class="stat-value" id="taCritical">–</div><div class="stat-label">Critical</div></div>
+        </div>
+      </section>
+
+      <section class="info-section" aria-labelledby="statusHeading">
+        <h2 class="section-title" id="statusHeading">Track by Status</h2>
+        <p class="lead">Every report moves through the same lifecycle so progress is always visible.</p>
+        <div class="status-list">
+          <div class="status-item">
+            <span class="badge badge-new st-badge">New</span>
+            <div>
+              <h3>New <span class="count" data-status-count="New">0</span></h3>
+              <p>Report received and waiting in the queue.</p>
+            </div>
+          </div>
+          <div class="status-item">
+            <span class="badge badge-review st-badge">Under Review</span>
+            <div>
+              <h3>Under Review <span class="count" data-status-count="Under Review">0</span></h3>
+              <p>Being checked for completeness, validity, and priority.</p>
+            </div>
+          </div>
+          <div class="status-item">
+            <span class="badge badge-assigned st-badge">Assigned</span>
+            <div>
+              <h3>Assigned <span class="count" data-status-count="Assigned">0</span></h3>
+              <p>Handed to a responsible officer for action.</p>
+            </div>
+          </div>
+          <div class="status-item">
+            <span class="badge badge-progress st-badge">In Progress</span>
+            <div>
+              <h3>In Progress <span class="count" data-status-count="In Progress">0</span></h3>
+              <p>Investigation or corrective action is underway.</p>
+            </div>
+          </div>
+          <div class="status-item">
+            <span class="badge badge-resolved st-badge">Resolved</span>
+            <div>
+              <h3>Resolved <span class="count" data-status-count="Resolved">0</span></h3>
+              <p>Action completed and the outcome recorded.</p>
+            </div>
+          </div>
+          <div class="status-item">
+            <span class="badge badge-closed st-badge">Closed</span>
+            <div>
+              <h3>Closed <span class="count" data-status-count="Closed">0</span></h3>
+              <p>Resolution verified and the report finalized.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="info-section" aria-labelledby="priorityHeading">
+        <h2 class="section-title" id="priorityHeading">Monitor by Priority</h2>
+        <p class="lead">Priorities help officers triage work and keep critical issues moving first.</p>
+        <div class="status-list">
+          <div class="status-item">
+            <span class="badge badge-priority-low st-badge">Low</span>
+            <div>
+              <h3>Low <span class="count" data-priority-count="Low">0</span></h3>
+              <p>Minor issues that can be scheduled for a convenient time.</p>
+            </div>
+          </div>
+          <div class="status-item">
+            <span class="badge badge-priority-medium st-badge">Medium</span>
+            <div>
+              <h3>Medium <span class="count" data-priority-count="Medium">0</span></h3>
+              <p>Visible disruption or risk needing attention, no immediate threat.</p>
+            </div>
+          </div>
+          <div class="status-item">
+            <span class="badge badge-priority-high st-badge">High</span>
+            <div>
+              <h3>High <span class="count" data-priority-count="High">0</span></h3>
+              <p>Significant risk or operational impact requiring prompt attention.</p>
+            </div>
+          </div>
+          <div class="status-item">
+            <span class="badge badge-priority-critical st-badge">Critical</span>
+            <div>
+              <h3>Critical <span class="count" data-priority-count="Critical">0</span></h3>
+              <p>Imminent danger, injury, or major loss — respond immediately.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="info-section" aria-labelledby="categoryHeading">
+        <h2 class="section-title" id="categoryHeading">Incidents by Category</h2>
+        <p class="lead">A quick look at where incidents are concentrated helps leadership spot recurring problems early and target prevention.</p>
+        <div class="card">
+          <div id="taCategoryBars">
+            <p class="text-muted">Loading&hellip;</p>
+          </div>
+        </div>
+      </section>
+      <section class="info-section" aria-labelledby="exploreHeading">
+        <h2 class="section-title" id="exploreHeading">Explore the Tools</h2>
+        <div class="info-grid explore-ctas">
+          <div class="info-tile">
+            <div class="tile-icon">📋</div>
+            <h3>Dashboard</h3>
+            <p>Your role-based overview of recent incidents, activity, and key stats.</p>
+            <a href="dashboard.html" class="btn btn-primary">Open Dashboard</a>
+          </div>
+          <div class="info-tile">
+            <div class="tile-icon">📄</div>
+            <h3>Summary Reports</h3>
+            <p>Auto-generated breakdowns of incidents by status, priority, and category.</p>
+            <a href="reports.html" class="btn btn-primary">View Reports</a>
+          </div>
+          <div class="info-tile">
+            <div class="tile-icon">🧾</div>
+            <h3>Incident List</h3>
+            <p>Search and filter every incident across the organization in one place.</p>
+            <a href="incidents.html" class="btn btn-primary">Browse Incidents</a>
+          </div>
+        </div>
+      </section>
+      <section class="cta-band">
+        <h2>See it in action</h2>
+        <p>Log in to view your dashboard and live incident analytics.</p>
+        <div class="cta-actions">
+          <a href="login.html" class="btn btn-primary">Login</a>
+          <a href="register.html" class="btn btn-ghost">Create an Account</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="JS/mock-data.js"></script>
+  <script src="JS/utils.js"></script>
+  <script src="JS/auth.js"></script>
+  <script src="JS/api.js"></script>
+  <script src="JS/main.js"></script>
+  <script src="JS/layout.js"></script>
+  <script src="JS/track-analyze.js"></script>
+</body>
+</html>

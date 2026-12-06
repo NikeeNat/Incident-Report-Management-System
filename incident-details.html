@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incident Details — IRMS</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="CSS/base.css">
+  <link rel="stylesheet" href="CSS/header.css">
+  <link rel="stylesheet" href="CSS/footer.css">
+  <link rel="stylesheet" href="CSS/incident-details.css">
+  <link rel="stylesheet" href="CSS/responsive.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="page-container">
+    <a href="incidents.html" class="text-muted" style="font-size:.85rem;">← Back to Incidents</a>
+
+    <div class="row-between mt-1 mb-3">
+      <h1 class="page-title" id="incTitle">Incident</h1>
+      <div id="incBadges"></div>
+    </div>
+
+    <div id="detailAlert" class="alert"></div>
+
+    <div id="detailWrap" class="details-grid">
+      <div class="card">
+        <h3 class="section-title">Details</h3>
+        <div id="incBody"></div>
+      </div>
+
+      <div>
+        <div class="card mb-2" id="actionPanel" style="display:none;"></div>
+        <div class="card">
+          <h3 class="section-title">History</h3>
+          <ul class="timeline" id="incTimeline"></ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="JS/mock-data.js"></script>
+  <script src="JS/utils.js"></script>
+  <script src="JS/auth.js"></script>
+  <script src="JS/api.js"></script>
+  <script src="JS/main.js"></script>
+  <script src="JS/layout.js"></script>
+  <script src="JS/incident-details.js"></script>
+</body>
+</html>
